@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    container_name: avalia-prestadores-db
+    environment:
+      POSTGRES_USER: avalia
+      POSTGRES_PASSWORD: avalia
+      POSTGRES_DB: avalia_prestadores
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

@@ -1,0 +1,151 @@
+Execução dos testes do MVP — 12/12/2026 17:57 (Node v22.23.5, PostgreSQL 16)
+
+===== Unidade: pacote shared (Vitest) =====
+
+ RUN  v5.1.2 /home/claude/mvp/shared
+
+ ✓ test/validacoes.test.ts > CPF > aceita CPFs com dígitos verificadores corretos, com ou sem máscara 2ms
+ ✓ test/validacoes.test.ts > CPF > recusa dígito verificador errado, tamanho errado e sequências repetidas 0ms
+ ✓ test/validacoes.test.ts > CPF > mascara o CPF para exibição pública (RNF09) 0ms
+ ✓ test/validacoes.test.ts > CPF > formata e limpa CPF 0ms
+ ✓ test/validacoes.test.ts > Nota da avaliação (RN02) > aceita 0 1ms
+ ✓ test/validacoes.test.ts > Nota da avaliação (RN02) > aceita 1 0ms
+ ✓ test/validacoes.test.ts > Nota da avaliação (RN02) > aceita 2 0ms
+ ✓ test/validacoes.test.ts > Nota da avaliação (RN02) > aceita 3 0ms
+ ✓ test/validacoes.test.ts > Nota da avaliação (RN02) > aceita 4 0ms
+ ✓ test/validacoes.test.ts > Nota da avaliação (RN02) > aceita 5 0ms
+ ✓ test/validacoes.test.ts > Nota da avaliação (RN02) > aceita a nota em texto, como chega do formulário ("3") 0ms
+ ✓ test/validacoes.test.ts > Nota da avaliação (RN02) > recusa 6 (CT08) 0ms
+ ✓ test/validacoes.test.ts > Nota da avaliação (RN02) > recusa -1 (CT08) 0ms
+ ✓ test/validacoes.test.ts > Nota da avaliação (RN02) > recusa 2.5 (CT08) 0ms
+ ✓ test/validacoes.test.ts > Nota da avaliação (RN02) > recusa abc (CT08) 0ms
+ ✓ test/validacoes.test.ts > Cadastro (RN01) > aceita dados válidos e normaliza CPF e e-mail 2ms
+ ✓ test/validacoes.test.ts > Cadastro (RN01) > exige CPF válido, senha de 8+ caracteres e consentimento da LGPD 0ms
+ ✓ test/validacoes.test.ts > Cadastro (RN01) > mostra mensagens em português 1ms
+ ✓ test/validacoes.test.ts > Avaliação e decisão > exige o CPF ou o id do prestador (RN05) 1ms
+ ✓ test/validacoes.test.ts > Avaliação e decisão > exige motivo de pelo menos 5 caracteres para rejeitar 1ms
+ ✓ test/validacoes.test.ts > Avaliação e decisão > interpreta os parâmetros da busca com valores padrão 5ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  17:57:01
+   Duration  218ms (import 66%, tests 18%, transform 12%, worker 4%)
+
+
+===== Unidade e integração: API (Vitest + Supertest) =====
+
+ RUN  v5.1.2 /home/claude/mvp/backend
+
+stdout | test/integracao/desempenho.test.ts > Desempenho da busca (RNF04) > CT07: p95 do tempo de resposta < 2 s com 10.000 prestadores
+CT07: 200 buscas, mediana 11.1 ms, p95 24.6 ms, máximo 43.8 ms
+
+ ✓ test/integracao/desempenho.test.ts > Desempenho da busca (RNF04) > CT07: p95 do tempo de resposta < 2 s com 10.000 prestadores 2456ms
+ ✓ test/integracao/auth.test.ts > Cadastro (RF01, RN01) > cria a conta e devolve token e CPF mascarado 133ms
+ ✓ test/integracao/auth.test.ts > Cadastro (RF01, RN01) > CT01: recusa CPF já cadastrado e não cria outra conta 105ms
+ ✓ test/integracao/auth.test.ts > Cadastro (RF01, RN01) > recusa e-mail repetido, CPF inválido, senha curta e falta de consentimento 103ms
+ ✓ test/integracao/auth.test.ts > Cadastro (RF01, RN01) > CT02: guarda a senha só como hash bcrypt com custo 10 (RNF01) 84ms
+ ✓ test/integracao/auth.test.ts > Login e bloqueio (RF02, RF03, RNF03) > entra com e-mail e senha corretos 153ms
+ ✓ test/integracao/auth.test.ts > Login e bloqueio (RF02, RF03, RNF03) > dá a mesma resposta para e-mail inexistente e senha errada 163ms
+ ✓ test/integracao/auth.test.ts > Login e bloqueio (RF02, RF03, RNF03) > CT03: bloqueia por 15 min após 5 tentativas inválidas, mesmo com a senha certa depois 528ms
+ ✓ test/integracao/auth.test.ts > Login e bloqueio (RF02, RF03, RNF03) > zera a contagem de falhas depois de um login certo 518ms
+ ✓ test/integracao/auth.test.ts > Sessão (RNF02) > CT04: token expirado recebe HTTP 401 97ms
+ ✓ test/integracao/auth.test.ts > Sessão (RNF02) > recusa requisição sem token, com token adulterado e de conta excluída 116ms
+ ✓ test/integracao/auth.test.ts > Sessão (RNF02) > o token emitido no login expira em 2 horas 95ms
+ ✓ test/integracao/auth.test.ts > Perfil (RF11) > troca o e-mail e recusa e-mail de outra conta 171ms
+ ✓ test/integracao/auth.test.ts > Perfil (RF11) > troca a senha só com a senha atual correta 393ms
+ ✓ test/integracao/avaliacao.test.ts > Envio de avaliação (RF07) > grava a avaliação como PENDENTE, com o comprovante, sem publicar 194ms
+ ✓ test/integracao/avaliacao.test.ts > Envio de avaliação (RF07) > aceita nota 0 (RN02) 117ms
+ ✓ test/integracao/avaliacao.test.ts > Envio de avaliação (RF07) > CT08: recusa nota 6 com HTTP 400 e não guarda o arquivo 107ms
+ ✓ test/integracao/avaliacao.test.ts > Envio de avaliação (RF07) > CT08: recusa nota -1 com HTTP 400 e não guarda o arquivo 107ms
+ ✓ test/integracao/avaliacao.test.ts > Envio de avaliação (RF07) > CT08: recusa nota 2.5 com HTTP 400 e não guarda o arquivo 121ms
+ ✓ test/integracao/avaliacao.test.ts > Envio de avaliação (RF07) > CT09: sem login, a API responde 401 105ms
+ ✓ test/integracao/avaliacao.test.ts > Envio de avaliação (RF07) > exige comprovante PDF, JPG ou PNG de até 5 MB (RN03) 148ms
+ ✓ test/integracao/avaliacao.test.ts > Envio de avaliação (RF07) > CT11: recusa uma segunda avaliação do mesmo cliente para o mesmo prestador (RN04) 139ms
+ ✓ test/integracao/avaliacao.test.ts > Envio de avaliação (RF07) > permite avaliar de novo depois de uma rejeição (RN04 só conta pendentes e aprovadas) 136ms
+ ✓ test/integracao/avaliacao.test.ts > Envio de avaliação (RF07) > CT15: o cliente não pode avaliar a si mesmo (RN07) 116ms
+ ✓ test/integracao/avaliacao.test.ts > Envio de avaliação (RF07) > o administrador não envia avaliações (HTTP 403) 104ms
+ ✓ test/integracao/avaliacao.test.ts > Prestador novo (RF08, RN05) > CT13: cria o prestador como não validado; ele só aparece na busca após a aprovação 144ms
+ ✓ test/integracao/avaliacao.test.ts > Prestador novo (RF08, RN05) > exige nome e categoria quando o CPF não está cadastrado 105ms
+ ✓ test/integracao/avaliacao.test.ts > Prestador novo (RF08, RN05) > verificação de CPF no formulário: acha o validado, esconde o pendente de outro cliente e exige login 128ms
+ ✓ test/integracao/avaliacao.test.ts > Validação pelo administrador (RF09, RF10, RN06) > aprova, publica, recalcula a média e envia e-mail ao cliente 228ms
+ ✓ test/integracao/avaliacao.test.ts > Validação pelo administrador (RF09, RF10, RN06) > CT10: rejeita sem publicar e envia e-mail com o motivo 129ms
+ ✓ test/integracao/avaliacao.test.ts > Validação pelo administrador (RF09, RF10, RN06) > exige motivo para rejeitar e não deixa validar duas vezes 136ms
+ ✓ test/integracao/avaliacao.test.ts > Validação pelo administrador (RF09, RF10, RN06) > lista a fila de pendentes da mais antiga para a mais nova, com o prazo (RNF07) 195ms
+ ✓ test/integracao/avaliacao.test.ts > Validação pelo administrador (RF09, RF10, RN06) > só o administrador vê a fila e o comprovante (RNF09) 139ms
+ ✓ test/integracao/avaliacao.test.ts > Validação pelo administrador (RF09, RF10, RN06) > a aprovação valida o prestador novo junto (RN05) 143ms
+ ✓ test/integracao/avaliacao.test.ts > Validação pelo administrador (RF09, RF10, RN06) > responde 404 para avaliação inexistente ou id malformado 105ms
+ ✓ test/integracao/exclusao-avaliacao.test.ts > Exclusão de avaliação pelo cliente (RF12) > CT16: a avaliação publicada sai do perfil, o comprovante é apagado e a média é recalculada 338ms
+ ✓ test/integracao/exclusao-avaliacao.test.ts > Exclusão de avaliação pelo cliente (RF12) > a avaliação pendente sai da fila do administrador, que não consegue mais validá-la 230ms
+ ✓ test/integracao/exclusao-avaliacao.test.ts > Exclusão de avaliação pelo cliente (RF12) > depois de excluir, o cliente pode avaliar o mesmo prestador de novo (RN04) 198ms
+ ✓ test/integracao/exclusao-avaliacao.test.ts > Exclusão de avaliação pelo cliente (RF12) > não exclui a avaliação de outro cliente nem a mesma avaliação duas vezes 266ms
+ ✓ test/integracao/exclusao-avaliacao.test.ts > Exclusão de avaliação pelo cliente (RF12) > não exclui avaliação rejeitada, que nunca foi publicada 211ms
+ ✓ test/integracao/exclusao-avaliacao.test.ts > Exclusão de avaliação pelo cliente (RF12) > exige login, é só para clientes e responde 404 para id inexistente ou malformado 198ms
+ ✓ test/integracao/conta.test.ts > Exclusão de conta (RF11, RNF09) > CT14: remove as avaliações ativas, apaga os comprovantes e recalcula a média 533ms
+ ✓ test/integracao/conta.test.ts > Exclusão de conta (RF11, RNF09) > o administrador não exclui a própria conta por esta rota 31ms
+ ✓ test/integracao/busca.test.ts > Busca (RF04) > CT05: mostra os homônimos, cada um com o CPF mascarado 66ms
+ ✓ test/integracao/busca.test.ts > Busca (RF04) > encontra por parte do nome, sem diferenciar acentos e maiúsculas 31ms
+ ✓ test/integracao/busca.test.ts > Busca (RF04) > encontra pelo CPF completo, com ou sem máscara, mas não por CPF parcial 35ms
+ ✓ test/integracao/busca.test.ts > Busca (RF04) > não mostra prestadores ainda não validados (RN05) 38ms
+ ✓ test/integracao/busca.test.ts > Busca (RF04) > pagina os resultados de 12 em 12 83ms
+ ✓ test/integracao/busca.test.ts > Filtros e ordenação (RF05) > CT06: sem texto, categoria Pedreiro e nota ≥ 4 traz só pedreiros com média ≥ 4 45ms
+ ✓ test/integracao/busca.test.ts > Filtros e ordenação (RF05) > aceita várias categorias ao mesmo tempo 45ms
+ ✓ test/integracao/busca.test.ts > Filtros e ordenação (RF05) > ordena por nota, por número de avaliações e por nome 49ms
+ ✓ test/integracao/busca.test.ts > Filtros e ordenação (RF05) > prestador sem avaliações não passa no filtro de nota mínima 54ms
+ ✓ test/integracao/busca.test.ts > Filtros e ordenação (RF05) > lista as categorias para os filtros 40ms
+ ✓ test/integracao/busca.test.ts > Perfil do prestador (RF06) > devolve média, total, categorias e CPF mascarado 31ms
+ ✓ test/integracao/busca.test.ts > Perfil do prestador (RF06) > responde 404 para prestador inexistente, não validado ou id malformado 32ms
+ ✓ test/unidade/texto.test.ts > normalizar (busca por nome sem acentos, RF04) > remove acentos, espaços nas pontas e maiúsculas 2ms
+ ✓ test/unidade/texto.test.ts > somarDiasUteis (prazo de validação, RNF07) > pula sábado e domingo 1ms
+ ✓ test/unidade/texto.test.ts > somarDiasUteis (prazo de validação, RNF07) > conta dias corridos entre segunda e sexta 0ms
+
+ Test Files  7 passed (7)
+      Tests  58 passed (58)
+   Start at  17:57:02
+   Duration  15.80s (tests 79%, import 20%, transform 1%)
+
+
+===== Ponta a ponta: navegador (Playwright) =====
+[WebServer] (node:1906) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1917) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1941) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1987) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:2007) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 21 tests using 1 worker
+
+(node:2023) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › e2e/busca.spec.ts:4:5 › CT05: busca por nome mostra os homônimos com o CPF mascarado (1.7s)
+  ✓   2 [desktop] › e2e/busca.spec.ts:14:5 › CT06: sem texto, filtro Pedreiro e nota ≥ 4 mostra só pedreiros bem avaliados (1.2s)
+  ✓   3 [desktop] › e2e/busca.spec.ts:34:5 › RNF10: busca no topo, filtros à esquerda (categorias, depois nota e ordenação) e resultados ao lado (724ms)
+  ✓   4 [desktop] › e2e/busca.spec.ts:47:5 › RF06: o perfil mostra média, distribuição das notas e avaliações verificadas (959ms)
+  ✓   5 [desktop] › e2e/exclusao-avaliacao.spec.ts:52:5 › CT16: o cliente exclui uma avaliação publicada e ela sai do perfil do prestador (2.3s)
+  ✓   6 [desktop] › e2e/exclusao-avaliacao.spec.ts:84:5 › uma avaliação em validação excluída pelo cliente sai do painel do administrador (2.0s)
+  ✓   7 [desktop] › e2e/fluxo-avaliacao.spec.ts:12:5 › CT09: visitante que clica em Avaliar é levado ao login e volta ao formulário depois do cadastro (1.3s)
+  ✓   8 [desktop] › e2e/fluxo-avaliacao.spec.ts:31:5 › RF07: envia avaliação com nota, comentário e comprovante (1.4s)
+  ✓   9 [desktop] › e2e/fluxo-avaliacao.spec.ts:48:5 › CT11: uma segunda avaliação do mesmo prestador é recusada (1.3s)
+  ✓  10 [desktop] › e2e/fluxo-avaliacao.spec.ts:58:5 › CT13: avalia um prestador que ainda não está cadastrado (2.3s)
+  ✓  11 [desktop] › e2e/fluxo-avaliacao.spec.ts:79:5 › RF09/CT10: o administrador aprova uma avaliação e rejeita a outra com motivo (1.6s)
+  ✓  12 [desktop] › e2e/fluxo-avaliacao.spec.ts:99:5 › RF10/RF11: o cliente vê o resultado, e o prestador novo passa a aparecer na busca (1.6s)
+  ✓  13 [desktop] › e2e/fluxo-avaliacao.spec.ts:110:5 › CT14: o cliente exclui a conta e a avaliação publicada sai do perfil do prestador (2.4s)
+  ✓  14 [desktop] › e2e/fluxo-avaliacao.spec.ts:129:5 › o botão Sair encerra a sessão e protege as páginas da conta (1.4s)
+  ✓  15 [desktop] › e2e/sessao.spec.ts:6:5 › CT04: com o token expirado, o site volta para o login e avisa (958ms)
+  ✓  16 [desktop] › e2e/sessao.spec.ts:19:5 › CT03: após 5 tentativas erradas, o login é bloqueado mesmo com a senha certa (1.9s)
+(node:2350) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  17 [celular] › e2e/celular.spec.ts:10:7 › CT12: página inicial sem rolagem horizontal em 360 px (1.1s)
+  ✓  18 [celular] › e2e/celular.spec.ts:10:7 › CT12: login sem rolagem horizontal em 360 px (836ms)
+  ✓  19 [celular] › e2e/celular.spec.ts:10:7 › CT12: cadastro sem rolagem horizontal em 360 px (863ms)
+  ✓  20 [celular] › e2e/celular.spec.ts:17:5 › CT12: perfil do prestador sem rolagem horizontal em 360 px (1.0s)
+  ✓  21 [celular] › e2e/celular.spec.ts:24:5 › CT12: no celular, os filtros ficam recolhidos e abrem pelo botão (984ms)
+
+  21 passed (37.1s)

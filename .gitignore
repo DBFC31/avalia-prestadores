@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+backend/uploads/
+*.log
+backend/uploads-teste/
+test-results/
+playwright-report/
