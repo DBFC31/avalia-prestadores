@@ -143,8 +143,6 @@ Você também pode criar uma conta nova pela tela **Criar conta**. É preciso um
 6. **E-mail:** o resultado é enviado ao cliente. Sem servidor SMTP configurado, o e-mail aparece **no terminal** onde o `npm run dev` está rodando.
 7. **Minha conta:** como cliente, veja o status das suas avaliações, exclua uma avaliação pendente ou publicada, troque e-mail ou senha, ou exclua a conta. As exclusões apagam os comprovantes e recalculam as médias (LGPD).
 
-Para testar com uma caixa de e-mail de verdade (ex.: [Mailtrap](https://mailtrap.io/)), preencha `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` e `SMTP_PASS` em `backend/.env`.
-
 ---
 
 ## Testes automatizados
