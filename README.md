@@ -1,7 +1,7 @@
 # Avalia Prestadores
 
 **Autor:** Daniel Baracat Franqueira Cavazza
-**Disciplina:** ECOT11A – Laboratório de Engenharia de Software I (UNIFEI)
+**Disciplina:** ECOT11A – Laboratório de Engenharia de Software (UNIFEI)
 
 Sistema web para consultar e registrar avaliações de **prestadores de serviços informais** (pedreiros, diaristas, eletricistas, cuidadores etc.). Qualquer pessoa busca prestadores por nome, CPF, categoria e nota, sem precisar de conta. Para avaliar, o usuário cria uma conta vinculada ao CPF e anexa um **comprovante de contratação** (contrato ou comprovante de pagamento). A avaliação só é publicada depois que um administrador confere o comprovante, e o cliente recebe o resultado por e-mail.
 
